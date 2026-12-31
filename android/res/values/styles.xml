@@ -1,0 +1,5 @@
+<resources>
+<color name="sky">#CFE1F8</color><color name="page">#FFFFFF</color><color name="icon_bg">#DBE9F8</color>
+<!-- The launch screen: same colour and logo as the splash that follows, so they blend -->
+<style name="Launch" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@drawable/launch</item><item name="android:statusBarColor">@color/sky</item><item name="android:windowLightStatusBar">true</item><item name="android:colorAccent">#1257C7</item></style>
+</resources>

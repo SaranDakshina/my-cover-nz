@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ORDER, TOPICS } from '../lib/content'
 import { estimate, lifeByInsurer, money, ROOMS } from '../lib/estimate'
 import { PLAIN } from '../lib/plain'
+import { copyText, phone } from '../lib/native'
 import { rank } from '../lib/score'
 import { useStore } from '../lib/store'
 import type { Field, Kind } from '../lib/types'
@@ -51,9 +52,9 @@ function Questions({ kind }: { kind: Kind }) {
   const { answersFor } = useStore(), t = TOPICS[kind], a = answersFor(kind), [msg, setMsg] = useState('')
   const show = (f: Field) => { const v = a[f.id]; return f.options ? f.options.find(([o]) => String(o) === String(v))?.[1] ?? '' : v === '' || v == null ? '' : f.type === 'money' ? money(+v) : `${v}${f.unit ? ' ' + f.unit : ''}` }
   const text = () => [`${t.title}: my notes`, '', 'My details', ...t.fields.flatMap(([, fs]) => fs).filter((f) => (!f.show || f.show(a)) && show(f)).map((f) => `- ${f.label} ${show(f)}`), '', 'They will ask me', ...t.asked.map(([q]) => `- ${q}`), '', 'I will ask them', ...t.ask.map((q) => `- ${q}`), '', 'Have ready', ...t.ready.map((q) => `- ${q}`)].join('\n')
-  const copy = async () => { try { await navigator.clipboard.writeText(text()); setMsg('Copied. Paste it into an email or your notes.') } catch { setMsg('Your browser blocked copying. Select the text and copy it instead.') } }
+  const copy = async () => { try { await copyText(text()); setMsg('Copied. Paste it into an email or your notes.') } catch { setMsg('Your browser blocked copying. Select the text and copy it instead.') } }
   return <div className="qa"><div className="cols"><div className="card"><h2>What insurers will ask you</h2><dl className="asked">{t.asked.map(([q, w]) => <div key={q}><dt>{q}</dt><dd>{w}</dd></div>)}</dl></div>
     <div className="card"><h2>What to ask them</h2><Ticks l={t.ask} /><h2>What to have ready</h2><Ticks l={t.ready} /></div></div>
     <Notice>Answer every question truthfully. If you’re not sure whether something matters, tell them anyway. Leaving it out can mean a claim isn’t paid.</Notice>
-    <div className="btns"><Button onClick={copy}>Copy checklist and my details</Button>{!import.meta.env.VITE_PREVIEW && <Button variant="secondary" onClick={() => window.print()}>Print</Button>}<span role="status">{msg}</span></div></div>
+    <div className="btns"><Button onClick={copy}>Copy checklist and my details</Button>{!import.meta.env.VITE_PREVIEW && !phone && <Button variant="secondary" onClick={() => window.print()}>Print</Button>}<span role="status">{msg}</span></div></div>
 }

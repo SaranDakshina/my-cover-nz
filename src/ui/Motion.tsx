@@ -9,7 +9,7 @@ export function Motion({ name, size = 72, wide, loop, delay = 0, children }: { n
     const el = box.current!, calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     Promise.all([import('lottie-web/build/player/lottie_light'), import('../lib/anims.json')]).then(([l, a]) => {
       if (dead) return
-      const data = (a.default as Record<string, any>)[name], an = l.default.loadAnimation({ container: el, renderer: 'svg', loop: !!loop && !calm, autoplay: false, animationData: structuredClone(data) })
+      const data = (a.default as Record<string, any>)[name], an = l.default.loadAnimation({ container: el, renderer: 'svg', loop: !!loop && !calm, autoplay: false, animationData: JSON.parse(JSON.stringify(data)) })
       setReady(true)
       let t = 0
       an.goToAndStop(loop ? 0 : data.op - 1, true) // rest on the finished picture until it's seen

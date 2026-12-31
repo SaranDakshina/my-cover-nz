@@ -1,0 +1,25 @@
+{
+ "name": "My Cover NZ",
+ "short_name": "My Cover NZ",
+ "description": "The right cover at a fair price.",
+ "start_url": "./#/",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#cfe1f8",
+ "theme_color": "#ffffff",
+ "lang": "en-NZ",
+ "icons": [
+  {
+   "src": "brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

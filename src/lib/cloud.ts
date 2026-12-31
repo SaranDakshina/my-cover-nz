@@ -1,4 +1,5 @@
 /* Supabase. Plans are encrypted in the browser first; the key only ever lives in the person's link. */
+import { siteUrl } from './native'
 import type { Catalogue } from './types'
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined, key = import.meta.env.VITE_SUPABASE_KEY as string | undefined
 export const cloudReady = !!(url && key)
@@ -20,7 +21,7 @@ export async function decrypt(iv: string, data: string, secret: string) {
 export async function savePlan(x: unknown) {
   const e = await encrypt(x), { data, error } = await (await db()).rpc('save_plan', { p_iv: e.iv, p_data: e.data })
   if (error) throw error
-  return `${location.origin}${location.pathname}#/open/${data}.${e.secret}`
+  return `${siteUrl()}#/open/${data}.${e.secret}`
 }
 export async function openPlan(code: string) {
   const [id, secret] = code.split('.'), { data, error } = await (await db()).rpc('load_plan', { p_id: id })

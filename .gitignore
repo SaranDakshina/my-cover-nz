@@ -2,3 +2,7 @@ node_modules
 dist
 .env.local
 preview-dist
+android/assets
+android/out
+android/*.apk*
+*.jks

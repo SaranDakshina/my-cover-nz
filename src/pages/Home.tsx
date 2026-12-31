@@ -6,7 +6,7 @@ import { FAQ, TILES } from '../lib/plain'
 import { rank } from '../lib/score'
 import { useStore } from '../lib/store'
 import type { Kind } from '../lib/types'
-import { Kaka, KakaScene, type Mood } from '../ui/Brand'
+import { Hills, Kaka, KakaScene, type Mood } from '../ui/Brand'
 import { Input } from '../ui/Form'
 import { Icon } from '../ui/Icon'
 import { Accordion, Button, Field, LinkButton, NumberInput, Select } from '../ui/kit'
@@ -30,7 +30,7 @@ export default function Home() {
   const { cat, answersFor, answer, estimateFor } = useStore(), id = useId(), [k, setK] = useState<Kind>('car'), [pays, setPays] = useState<Partial<Record<Kind, number | string>>>({}), a = answersFor(k), e = estimateFor(k), top = rank(cat, k, a).filter((x) => x.ranked).slice(0, 3), all = TOPICS[k].fields.flatMap(([, f]) => f)
   const trip = e.unit === 'trip', pay = Number(pays[k]) || 0, [mood, head, tail] = e.unavailable ? (['calm', 'I can’t estimate this one.', e.unavailable] as [Mood, string, string]) : verdict(pay, e.low, e.high, trip)
   return <>
-    <section className="banner"><svg className="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C180 30 330 40 520 100S900 150 1090 70s260-40 350 0V220H0Z" fill="#c5dfd6" /><path d="M0 160C240 90 420 120 640 155s460 20 800-35V220H0Z" fill="#a3cdb9" /><path d="M0 192C300 168 700 176 1440 186V220H0Z" fill="#7fb898" /></svg>
+    <section className="banner"><Hills />
       <div className="wrap"><div className="say"><h1>Get the right cover at a fair price</h1><p>See what your insurance should cost, which insurers rate best, and what to ask for. Free for everyone in Aotearoa.</p><div className="btns"><Button onClick={() => document.getElementById('check')?.scrollIntoView()}>Check my price</Button><LinkButton to="/plan" variant="secondary">What do I need?</LinkButton></div></div><KakaScene /></div></section>
     <section className="wrap check" id="check"><h2>Is your insurance price fair?</h2><p className="sub">Tell us a little, and the kākā will check it for you.</p>
       <div className="checker"><div className="ask"><Field id={id} label="Insurance"><Select id={id} value={k} onChange={setK} options={ORDER.map((o) => ({ value: o, label: TOPICS[o].name, icon: o }))} /></Field>

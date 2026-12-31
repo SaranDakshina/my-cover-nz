@@ -75,6 +75,16 @@ def words(t,x,y,size,tr=-.022):
 d1,x1=words('My Cover',76,45,37); d2,x2=words('NZ',x1+9,45,37)
 for n,c,c2 in(('logo',NAVY,BLUE),('logo-white',W,'#A9C8F5')): w(f'public/brand/{n}.svg',doc(f'0 0 {x2+4:.0f} 64',svg(MARK)+f'<path d="{d1}" fill="{c}"/><path d="{d2}" fill="{c2}"/>'))
 w('src/brand/wordmark.json',json.dumps({'w':round(x2+4),'a':d1,'b':d2}))
+# --- Android launch icon and launch screen, from the same shapes
+def vec(size,sc,off,shapes,tint=None):
+    def one(o):
+        d=o[1] if o[0]=='p' else f'M{o[1]-o[3]},{o[2]} a{o[3]},{o[4]} 0 1,0 {2*o[3]},0 a{o[3]},{o[4]} 0 1,0 {-2*o[3]},0'
+        return f'<path android:pathData="{d}" android:fillColor="{tint or o[-1]}"/>'
+    return f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{size}dp" android:height="{size}dp" android:viewportWidth="{size}" android:viewportHeight="{size}"><group android:scaleX="{sc}" android:scaleY="{sc}" android:translateX="{off}" android:translateY="{off}">'+''.join(map(one,shapes))+'</group></vector>'
+if os.path.isdir(os.path.join(ROOT,'android/res/drawable')):
+    w('android/res/drawable/ic_fg.xml',vec(108,.98,22.6,MARK)); w('android/res/drawable/splash_icon.xml',vec(288,2.5,64,MARK))
+    MONO='M32 2 C47 2 60 7 60 23 C60 42 47 55 32 62 C17 55 4 42 4 23 C4 7 17 2 32 2 Z M18.5 17.5 a7,7 0 1,0 .01,0 Z M45.5 17.5 a7,7 0 1,0 .01,0 Z M32 22 C38 22 40 27 39 33 C38 41 35 44 32 50 C29 44 26 41 25 33 C24 27 26 22 32 22 Z'
+    w('android/res/drawable/ic_mono.xml',vec(108,.98,22.6,[('p',MONO,'#000000')]).replace('android:fillColor','android:fillType="evenOdd" android:fillColor'))
 # --- Lottie
 hx=lambda c:[int(c[i:i+2],16)/255 for i in(1,3,5)]+[1]
 st=lambda v:{'a':0,'k':v}
