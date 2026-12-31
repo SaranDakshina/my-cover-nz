@@ -8,7 +8,7 @@ export interface Insurer {
 export interface Catalogue { [k: string]: { kind: string; same?: string; list: Insurer[] } }
 export interface Field {
   id: string; label: string; type: 'number' | 'money' | 'choice' | 'yesno' | 'range'; options?: [string | number, string][]
-  why?: string; hint?: string; min?: number; max?: number; step?: number; unit?: string; show?: (a: Answers) => boolean; shared?: boolean
+  why?: string; hint?: string; min?: number; max?: number; step?: number; unit?: string; desc?: Record<string, string>; show?: (a: Answers) => boolean; shared?: boolean
 }
 export interface Lever { label: string; patch: Answers }
 export interface Estimate {

@@ -7,7 +7,7 @@ const smoker: Field = { id: 'smoker', label: 'Have you smoked or vaped in the pa
 const income: Field = { id: 'income', label: 'Your yearly pay before tax', type: 'money', shared: true, why: 'This sets how much cover makes sense.' }
 const claims: Field = { id: 'claims', label: 'Claims in the past five years', type: 'choice', options: [[0, 'None'], [1, 'One'], [2, 'Two or more']], why: 'Past claims usually push the price up. Hiding them can void your cover.' }
 const cond: Field = { id: 'conditions', label: 'Any health conditions now or in the past?', type: 'choice', options: yn, why: 'You must tell the insurer. Leaving something out is a common reason claims are refused.' }
-const excess = (o: number[]): Field => ({ id: 'excess', label: 'Excess', type: 'choice', options: o.map((x) => [x, '$' + x.toLocaleString('en-NZ')]), why: 'What you pay first when you claim. A higher excess makes the price lower.' })
+const excess = (o: number[]): Field => ({ id: 'excess', label: 'Excess (what you pay first if you claim)', type: 'choice', options: o.map((x) => [x, '$' + x.toLocaleString('en-NZ')]), why: 'If a repair costs $3,000 and your excess is $500, you pay $500 and insurance pays the rest. A higher excess makes your regular price lower.' })
 const is = (k: string, v: any) => (a: Answers) => a[k] === v
 
 export interface Topic {
@@ -24,7 +24,7 @@ export const TOPICS: Record<Kind, Topic> = {
     fields: [
       ['Your car', [
         { id: 'value', label: 'What’s your car worth today?', type: 'money', why: 'Look up similar cars for sale. This is roughly what you’d be paid if it’s written off.' },
-        { id: 'cover', label: 'How much cover?', type: 'choice', options: [['full', 'Everything (comprehensive)'], ['tpft', 'Third party, fire and theft'], ['tp', 'Third party only']], why: 'Third party pays for damage you do to others. Comprehensive also fixes your own car.' },
+        { id: 'cover', label: 'How much cover?', type: 'choice', options: [['full', 'Everything (comprehensive)'], ['tpft', 'Third party, fire and theft'], ['tp', 'Third party only']], desc: { full: 'Fixes your car and the other person’s', tpft: 'Fixes theirs. Yours only if it’s stolen or burnt', tp: 'Fixes theirs, but never yours' }, why: 'Third party pays for damage you do to others. Comprehensive also fixes your own car.' },
         { id: 'parking', label: 'Where is it parked overnight?', type: 'choice', options: [['garage', 'Garage'], ['drive', 'Driveway'], ['street', 'Street']], why: 'Cars on the street are easier to steal and bump.' }]],
       ['The drivers', [age, region, { id: 'young', label: 'Will anyone under 25 drive it?', type: 'choice', options: yn, why: 'Young drivers crash more often, so insurers charge more.' }, claims]],
       ['Your choice', [excess([250, 500, 1000, 2000])]]],
@@ -101,7 +101,7 @@ export const TOPICS: Record<Kind, Topic> = {
       ['You', [age, smoker]],
       ['Your choice', [
         { id: 'wait', label: 'Wait before payments start', type: 'choice', options: [[4, '4 weeks'], [8, '8 weeks'], [13, '13 weeks'], [26, '26 weeks'], [52, '1 year']], why: 'Match this to your sick leave and savings. A longer wait costs less.' },
-        { id: 'pays', label: 'Keep paying for up to', type: 'choice', options: [['2', '2 years'], ['5', '5 years'], ['65', 'Until I’m 65']], why: 'Until 65 is the safest and costs the most.' }]]],
+        { id: 'pays', label: 'Keep paying for up to', type: 'choice', options: [['2', '2 years'], ['5', '5 years'], ['65', 'Until I’m 65']], desc: { 2: 'Lowest price', 5: 'Middle price', 65: 'Highest price, most protection' }, why: 'Until 65 is the safest and costs the most.' }]]],
     covers: ['Illness that stops you working, like cancer', 'Often, injuries, with ACC payments taken off', 'Often, part-payments as you ease back to work'], not: ['Losing your job, unless you add it', 'Health problems you already have', 'The first weeks, during your wait'],
     story: 'Mia gets cancer and stops work for a year. After a 13-week wait, she’s paid every month until she’s back.',
     ready: ['Payslips, or two years of accounts if self-employed', 'How much sick leave you have', 'Your health history'],
@@ -126,7 +126,7 @@ export const TOPICS: Record<Kind, Topic> = {
     defaults: { pet: 'dog', dogSize: 'small', catType: 'moggy', petAge: 3, level: 'full', flat: 'no' },
     fields: [
       ['Your pet', [{ id: 'pet', label: 'Who are we covering?', type: 'choice', options: [['dog', 'Dog'], ['cat', 'Cat']] }, { id: 'dogSize', label: 'How big?', type: 'choice', options: [['small', 'Small or medium'], ['large', 'Large']], show: (a) => a.pet !== 'cat', why: 'Big dogs have more joint trouble and need bigger doses.' }, { id: 'flat', label: 'Is it a flat-faced breed?', type: 'choice', options: yn, show: (a) => a.pet !== 'cat', why: 'Pugs and bulldogs often have breathing problems.' }, { id: 'catType', label: 'What kind?', type: 'choice', options: [['moggy', 'Moggy'], ['pedigree', 'Pedigree']], show: is('pet', 'cat') }, { id: 'petAge', label: 'Pet’s age', type: 'number', min: 0, max: 20, unit: 'years', why: 'Older pets see the vet more.' }]],
-      ['Your choice', [{ id: 'level', label: 'How much cover?', type: 'choice', options: [['full', 'Everything'], ['mid', 'Mid-range'], ['acc', 'Accidents only']] }]]],
+      ['Your choice', [{ id: 'level', label: 'How much cover?', type: 'choice', options: [['full', 'Everything'], ['mid', 'Mid-range'], ['acc', 'Accidents only']], desc: { full: 'Accidents and illness, with high limits', mid: 'Accidents and illness, with lower limits', acc: 'Injuries only, not illness' } }]]],
     covers: ['Accidents, like broken legs', 'Illness, like cancer or infections', 'Surgery and hospital stays'], not: ['Problems your pet already has', 'Vaccines, desexing and check-ups, on most plans', 'Illness in the first weeks'],
     story: 'Your dog eats a sock and needs surgery. Insurance pays most of the bill.',
     ready: ['Breed, age and microchip number', 'Vet records', 'Vaccination dates'],

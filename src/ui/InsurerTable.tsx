@@ -6,7 +6,7 @@ import { Icon } from './Icon'
 import { QuoteForm } from './QuoteForm'
 export function InsurerTable({ kind, rows, best, by, mine, unit }: { kind: Kind; rows: Ranked[]; best: string; by: Record<string, number>; mine: Quote[]; unit: string }) {
   const [open, setOpen] = useState(''), low = Object.entries(by).sort((x, y) => x[1] - y[1])[0]?.[0]
-  return <div className="table"><table><thead><tr><th scope="col">Insurer</th><th scope="col">Rating</th><th scope="col" className="r">{low ? 'Estimated price' : 'Your quote'}</th><th scope="col"><span className="vh">Details</span></th></tr></thead><tbody>
+  return <div className="table"><table><thead><tr><th scope="col">Insurer</th><th scope="col">Score out of 100</th><th scope="col" className="r">{low ? 'Estimated price' : 'Your quote'}</th><th scope="col"><span className="vh">Details</span></th></tr></thead><tbody>
     {rows.map((x) => { const q = mine.filter((m) => m.insurer.toLowerCase() === x.id.toLowerCase()).at(-1), on = open === x.id
       return <Fragment key={x.id}><tr className={on ? 'on' : ''}><th scope="row"><span className="nm">{x.id}</span><span className="tags">{x.ranked && x.id === best && <i className="blue">Top rated</i>}{x.id === low && <i className="green">Lowest price</i>}</span></th>
         <td>{x.ranked ? <span className="rate"><b>{Math.round(x.score)}</b><span className="meter"><span style={{ width: x.score + '%' }} /></span><em>{word(x.score)}</em></span> : <span className="mut">Not enough data</span>}</td>
