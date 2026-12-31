@@ -1,0 +1,597 @@
+{
+ "life": {
+  "kind": "life",
+  "list": [
+   {
+    "id": "Asteron Life",
+    "url": "https://www.asteronlife.co.nz",
+    "claim": 97.8,
+    "strength": [
+     "A+",
+     90
+    ],
+    "sample": [
+     17.97,
+     50.08
+    ],
+    "shared": false,
+    "plus": "Highest reported claims acceptance. 12.5–17.5% off for bundling.",
+    "minus": "Through an adviser."
+   },
+   {
+    "id": "Fidelity Life",
+    "url": "https://www.fidelitylife.co.nz",
+    "claim": 93,
+    "strength": [
+     "A-",
+     75
+    ],
+    "sample": [
+     15.93,
+     45.24
+    ],
+    "shared": false,
+    "plus": "Cheapest in the sample prices. Pays 97% of life claims.",
+    "minus": "Being bought by the owner of Partners Life, subject to approval."
+   },
+   {
+    "id": "AIA",
+    "url": "https://www.aia.co.nz",
+    "rev": [
+     3.6,
+     0
+    ],
+    "claim": 91,
+    "strength": [
+     "AA",
+     100
+    ],
+    "sample": [
+     16.59,
+     45.38
+    ],
+    "shared": false,
+    "plus": "Strongest financial rating. 10–15% multi-benefit discount.",
+    "minus": "Lowest reported claims acceptance of the five."
+   },
+   {
+    "id": "Partners Life",
+    "url": "https://www.partnerslife.co.nz",
+    "claim": 95,
+    "strength": [
+     "A",
+     80
+    ],
+    "sample": [
+     18.01,
+     50.55
+    ],
+    "shared": false,
+    "plus": "10% off life cover for non-smokers in a healthy BMI range.",
+    "minus": "Its claims figure includes health claims. Through an adviser."
+   },
+   {
+    "id": "Chubb Life",
+    "url": "https://www.chubb.com/nz-en/",
+    "claim": 95,
+    "strength": [
+     "A",
+     80
+    ],
+    "sample": [
+     17.92,
+     51.46
+    ],
+    "shared": false,
+    "plus": "15% lifetime discount if you meet health criteria.",
+    "minus": "Chubb/ANZ life scored +27 in the Consumer NZ surveys, the lowest life result."
+   },
+   {
+    "id": "Pinnacle Life",
+    "url": "https://www.pinnaclelife.co.nz",
+    "rev": [
+     4.4,
+     0
+    ],
+    "shared": false,
+    "plus": "Buy direct online with no adviser.",
+    "minus": "Claims rate not published. Lower financial rating (B+)."
+   }
+  ]
+ },
+ "income": {
+  "kind": "life",
+  "same": "life",
+  "list": []
+ },
+ "health": {
+  "kind": "health",
+  "list": [
+   {
+    "id": "Southern Cross",
+    "url": "https://www.southerncross.co.nz",
+    "sat": 84.5,
+    "satSrc": "Consumer NZ net score +69, 2025–26",
+    "rev": [
+     3.9,
+     2254
+    ],
+    "shared": false,
+    "plus": "NZ’s largest health insurer, not-for-profit. Rated A+ by S&P.",
+    "minus": "Published price comparisons conflict, so get a quote."
+   },
+   {
+    "id": "AA Health",
+    "url": "",
+    "sat": 85.5,
+    "satSrc": "Consumer NZ net score +71, 2025–26",
+    "shared": false,
+    "plus": "Top net satisfaction score we found.",
+    "minus": "Reported to be underwritten by nib, which scores very differently under its own name."
+   },
+   {
+    "id": "nib",
+    "url": "https://www.nib.co.nz",
+    "sat": 50.5,
+    "satSrc": "Consumer NZ net score +1, 2025–26",
+    "rev": [
+     3.2,
+     7
+    ],
+    "shared": false,
+    "plus": "Second-largest health insurer. Worth a price check.",
+    "minus": "36% of surveyed customers had a problem in three years."
+   },
+   {
+    "id": "UniMed",
+    "url": "https://www.unimed.co.nz",
+    "rev": [
+     2.7,
+     6
+    ],
+    "shared": false,
+    "plus": "Member-owned. Took over Accuro’s policies.",
+    "minus": "Only a handful of reviews."
+   },
+   {
+    "id": "AIA",
+    "url": "https://www.aia.co.nz",
+    "rev": [
+     3.6,
+     0
+    ],
+    "shared": false,
+    "plus": "Can bundle with life cover. Vitality discounts.",
+    "minus": "Little review data."
+   },
+   {
+    "id": "Partners Life",
+    "url": "https://www.partnerslife.co.nz",
+    "shared": false,
+    "plus": "Reports paying 98% of health claims.",
+    "minus": "Sold through advisers. Little review data."
+   }
+  ]
+ },
+ "house": {
+  "kind": "general",
+  "list": [
+   {
+    "id": "Tower",
+    "url": "https://www.tower.co.nz",
+    "star": 5,
+    "rev": [
+     4.2,
+     4650
+    ],
+    "shared": false,
+    "plus": "Canstar Home & Contents Insurer of the Year 2026, third year running.",
+    "minus": "The 5 stars are for its Standard house policy. Check the limits."
+   },
+   {
+    "id": "State",
+    "url": "https://www.state.co.nz",
+    "star": 5,
+    "rev": [
+     3.8,
+     159
+    ],
+    "shared": false,
+    "plus": "5 stars for value on Comprehensive house cover.",
+    "minus": "Below average for satisfaction in the 2024 Consumer NZ survey."
+   },
+   {
+    "id": "AMI",
+    "url": "https://www.ami.co.nz",
+    "star": 5,
+    "sat": 71,
+    "satSrc": "Consumer NZ net score +42, 2025–26",
+    "rev": [
+     2,
+     284
+    ],
+    "shared": false,
+    "plus": "5 stars for value on Home Plus.",
+    "minus": "Low online review score."
+   },
+   {
+    "id": "MAS",
+    "url": "https://www.mas.co.nz",
+    "sat": 81,
+    "satSrc": "Consumer NZ, published Feb 2026",
+    "rev": [
+     4.3,
+     0
+    ],
+    "awards": [
+     "Canstar 2026 award: most satisfied home & contents customers"
+    ],
+    "shared": false,
+    "plus": "Highest house score in the Consumer NZ survey.",
+    "minus": "Member-owned. Check that you can join."
+   },
+   {
+    "id": "AA Insurance",
+    "url": "https://www.aainsurance.co.nz",
+    "rev": [
+     3.8,
+     3149
+    ],
+    "awards": [
+     "Canstar 2026 award: home claims satisfaction"
+    ],
+    "shared": false,
+    "plus": "Top marks from customers who made a home claim.",
+    "minus": "Assessed by Canstar but not on its 2026 value winners list."
+   },
+   {
+    "id": "Initio",
+    "url": "https://www.initio.co.nz",
+    "rev": [
+     4.8,
+     6100
+    ],
+    "shared": false,
+    "plus": "Buys online.",
+    "minus": "The review score is published by Initio itself."
+   }
+  ]
+ },
+ "contents": {
+  "kind": "general",
+  "list": [
+   {
+    "id": "Tower",
+    "url": "https://www.tower.co.nz",
+    "star": 5,
+    "rev": [
+     4.2,
+     4650
+    ],
+    "shared": false,
+    "plus": "5 stars for value on Plus and Standard contents.",
+    "minus": "Check the limits for jewellery, bikes and devices."
+   },
+   {
+    "id": "State",
+    "url": "https://www.state.co.nz",
+    "star": 5,
+    "rev": [
+     3.8,
+     159
+    ],
+    "shared": false,
+    "plus": "5 stars for value on Comprehensive contents.",
+    "minus": "Below average for satisfaction in the 2024 Consumer NZ survey."
+   },
+   {
+    "id": "AMI",
+    "url": "https://www.ami.co.nz",
+    "star": 5,
+    "sat": 74,
+    "satSrc": "Consumer NZ net score +48, 2025–26",
+    "rev": [
+     2,
+     284
+    ],
+    "shared": false,
+    "plus": "5 stars for value on Contents Plus.",
+    "minus": "Low online review score."
+   },
+   {
+    "id": "MAS",
+    "url": "https://www.mas.co.nz",
+    "sat": 80,
+    "satSrc": "Consumer NZ, published Feb 2026",
+    "rev": [
+     4.3,
+     0
+    ],
+    "awards": [
+     "Canstar 2026 award: most satisfied home & contents customers"
+    ],
+    "shared": false,
+    "plus": "Highest contents score in the Consumer NZ survey.",
+    "minus": "Member-owned. Check that you can join."
+   },
+   {
+    "id": "FMG",
+    "url": "https://www.fmg.co.nz",
+    "sat": 78,
+    "satSrc": "Consumer NZ, Oct 2024 survey",
+    "rev": [
+     3.8,
+     43
+    ],
+    "shared": false,
+    "plus": "Top contents score in the 2024 survey.",
+    "minus": "Rural focus. Check it suits you."
+   },
+   {
+    "id": "AA Insurance",
+    "url": "https://www.aainsurance.co.nz",
+    "rev": [
+     3.8,
+     3149
+    ],
+    "awards": [
+     "Canstar 2026 award: home claims satisfaction"
+    ],
+    "shared": false,
+    "plus": "Top marks from customers who made a home claim.",
+    "minus": "Not on Canstar’s 2026 value winners list."
+   },
+   {
+    "id": "Cove",
+    "url": "",
+    "rev": [
+     4.7,
+     2381
+    ],
+    "shared": false,
+    "plus": "Strong online reviews.",
+    "minus": "Reviews only: no independent rating found."
+   }
+  ]
+ },
+ "car": {
+  "kind": "general",
+  "list": [
+   {
+    "id": "State",
+    "url": "https://www.state.co.nz",
+    "stars": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "rev": [
+     3.8,
+     159
+    ],
+    "awards": [
+     "Canstar 2026 award: car claims satisfaction",
+     "Canstar 2026 award: roadside assistance satisfaction"
+    ],
+    "shared": false,
+    "plus": "Canstar Car Insurer of the Year 2026. Standard excess cut from $500 to $300.",
+    "minus": "No recent independent satisfaction score found."
+   },
+   {
+    "id": "AA Insurance",
+    "url": "https://www.aainsurance.co.nz",
+    "stars": [
+     5,
+     5,
+     4,
+     5,
+     4,
+     4
+    ],
+    "rev": [
+     3.8,
+     3149
+    ],
+    "shared": false,
+    "plus": "Lifetime guarantee on AA-approved repairs. Priced about 6% under market for ages 25–49.",
+    "minus": "Excess-free windscreen cover costs extra."
+   },
+   {
+    "id": "Tower",
+    "url": "https://www.tower.co.nz",
+    "stars": [
+     4,
+     5,
+     3,
+     5,
+     5,
+     5
+    ],
+    "rev": [
+     4.2,
+     4650
+    ],
+    "shared": false,
+    "plus": "New-for-old if the car is written off within two years of purchase.",
+    "minus": "Prices rose about 7% for families with a young driver."
+   },
+   {
+    "id": "AMI",
+    "url": "https://www.ami.co.nz",
+    "stars": [
+     4,
+     4,
+     4,
+     5,
+     5,
+     4
+    ],
+    "rev": [
+     2,
+     284
+    ],
+    "shared": false,
+    "plus": "Roadside Rescue is included with comprehensive cover.",
+    "minus": "Low online review score."
+   },
+   {
+    "id": "MAS",
+    "url": "https://www.mas.co.nz",
+    "sat": 84,
+    "satSrc": "Consumer NZ, published Feb 2026",
+    "rev": [
+     4.3,
+     0
+    ],
+    "awards": [
+     "Canstar 2026 award: most satisfied car customers"
+    ],
+    "shared": false,
+    "plus": "Highest car score in the Consumer NZ survey.",
+    "minus": "Member-owned. Check that you can join."
+   },
+   {
+    "id": "FMG",
+    "url": "https://www.fmg.co.nz",
+    "sat": 79,
+    "satSrc": "Consumer NZ, Oct 2024 survey",
+    "rev": [
+     3.8,
+     43
+    ],
+    "over50": "Canstar 2026 award: most satisfied over-50s",
+    "shared": false,
+    "plus": "Second-highest car score in the 2024 Consumer NZ survey.",
+    "minus": "Rural focus. Check it suits you."
+   },
+   {
+    "id": "Cove",
+    "url": "",
+    "rev": [
+     4.7,
+     2381
+    ],
+    "shared": false,
+    "plus": "Strong online reviews.",
+    "minus": "Reviews only: no independent survey or value rating found."
+   }
+  ]
+ },
+ "trauma": {
+  "kind": "life",
+  "same": "life",
+  "list": []
+ },
+ "pet": {
+  "kind": "reviews",
+  "list": [
+   {
+    "id": "SPCA Pet Insurance",
+    "url": "",
+    "rev": [
+     4.6,
+     733
+    ],
+    "shared": false,
+    "plus": "Best-reviewed pet specialist we found.",
+    "minus": "Dogs and cats only."
+   },
+   {
+    "id": "Cove",
+    "url": "",
+    "rev": [
+     4.7,
+     2381
+    ],
+    "shared": true,
+    "plus": "Strong online reviews.",
+    "minus": "Score covers all Cove products, not just pet."
+   },
+   {
+    "id": "PD Insurance",
+    "url": "",
+    "rev": [
+     4.1,
+     340
+    ],
+    "shared": false,
+    "plus": "Solid reviews.",
+    "minus": "Check waiting periods."
+   },
+   {
+    "id": "Petcover",
+    "url": "",
+    "rev": [
+     3.4,
+     42
+    ],
+    "shared": false,
+    "plus": "Covers unusual pets too.",
+    "minus": "Few reviews."
+   },
+   {
+    "id": "Pet-n-Sur",
+    "url": "",
+    "rev": [
+     1.5,
+     90
+    ],
+    "shared": false,
+    "plus": "Covers rabbits and horses.",
+    "minus": "Poor review score."
+   }
+  ]
+ },
+ "travel": {
+  "kind": "reviews",
+  "list": [
+   {
+    "id": "1Cover",
+    "url": "",
+    "rev": [
+     4.4,
+     1424
+    ],
+    "shared": false,
+    "plus": "High score from many reviews.",
+    "minus": "Check pre-existing condition rules."
+   },
+   {
+    "id": "World Nomads",
+    "url": "https://www.worldnomads.com",
+    "rev": [
+     4.2,
+     6586
+    ],
+    "shared": false,
+    "plus": "Most reviews of the group.",
+    "minus": "Score is worldwide, not NZ only."
+   },
+   {
+    "id": "TINZ",
+    "url": "",
+    "rev": [
+     4.4,
+     380
+    ],
+    "shared": false,
+    "plus": "Good reviews.",
+    "minus": "Smaller sample."
+   },
+   {
+    "id": "AA Insurance",
+    "url": "https://www.aainsurance.co.nz",
+    "rev": [
+     3.8,
+     3149
+    ],
+    "shared": true,
+    "plus": "Easy if you already use AA.",
+    "minus": "Score covers all AA products."
+   }
+  ]
+ }
+}
