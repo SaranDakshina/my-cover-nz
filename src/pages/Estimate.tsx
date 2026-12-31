@@ -8,6 +8,7 @@ import { useStore } from '../lib/store'
 import type { Field, Kind } from '../lib/types'
 import { Fields, Input } from '../ui/Form'
 import { Icon } from '../ui/Icon'
+import { Motion } from '../ui/Motion'
 import { Meter } from '../ui/Meter'
 import { InsurerTable } from '../ui/InsurerTable'
 import NotFound from './NotFound'
@@ -24,7 +25,7 @@ function Calc({ kind }: { kind: Kind }) {
   const levers = e.levers.map((l) => { const x = estimate(kind, { ...a, ...l.patch }); return { ...l, save: (e.low + e.high - x.low - x.high) / 2 } }).filter((l) => l.save >= 1)
   return <>
     <div className="subnav"><div className="wrap">{ORDER.map((k) => <Link key={k} to={'/estimate/' + k} aria-current={k === kind ? 'page' : undefined}><Icon name={k} size={20} />{TOPICS[k].name}</Link>)}</div></div>
-    <div className="wrap head"><div className="titl"><span className={'chip c-' + kind}><Icon name={kind} size={32} /></span><h1>{t.title}</h1></div><p className="sub">{t.one}</p><details className="about"><summary><Icon name="info" size={20} />Explain this to me</summary><div className="card"><h3>For example</h3><p>{t.story}</p><h3>Who needs it?</h3><p>{p.who}</p></div></details></div>
+    <div className="wrap head"><div className="titl"><Motion name={kind} size={84}><Icon name={kind} size={40} /></Motion><h1>{t.title}</h1></div><p className="sub">{t.one}</p><details className="about"><summary><Icon name="info" size={20} />Explain this to me</summary><div className="card"><h3>For example</h3><p>{t.story}</p><h3>Who needs it?</h3><p>{p.who}</p></div></details></div>
     <div className="wrap calc"><div>
       <Fields groups={t.fields} a={a} set={(x) => answer(kind, x)} />
       {kind === 'contents' && <section className="card"><h2>What your things would cost to replace</h2><div className="grid">{ROOMS.map((r) => <Input key={r.id} f={{ id: r.id, label: r.label, type: 'range', min: 0, max: r.max, step: 1000, hint: r.eg } as Field} value={a['r_' + r.id] ?? r.def} onChange={(v) => answer(kind, { ['r_' + r.id]: v })} />)}</div></section>}</div>

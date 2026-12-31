@@ -6,6 +6,7 @@ Free New Zealand insurance calculators, built with React, TypeScript, Vite and S
 - `src/lib/content.ts`: questions, plain-language copy and sources
 - `src/lib/score.ts`: insurer scores and best-deal ranking
 - `src/lib/insurers.json`: insurer ratings, checked 31 December 2026. The live site reads the `insurers` row in the Supabase `catalogue` table first.
+- `tools/animations.py`: draws the Lottie animations in `src/lib/anims.json`
 - `supabase/migrations`: database setup
 
 ## Run it
@@ -23,3 +24,7 @@ Every push to `main` tests, builds and publishes to GitHub Pages. Turn it on onc
 ## Before promoting it
 
 Estimates are general information, not quotes or financial advice. Get legal advice on New Zealand's financial advice rules, and permission to reuse third-party ratings and prices.
+
+## Third-party
+
+lottie-web (MIT), Material Symbols (Apache 2.0), Public Sans (OFL).
