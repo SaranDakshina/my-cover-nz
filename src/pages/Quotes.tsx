@@ -7,7 +7,7 @@ import { Icon } from '../ui/Icon'
 import { QuoteForm } from '../ui/QuoteForm'
 export default function Quotes() {
   const { s, cat, answersFor, estimateFor, removeQuote } = useStore(), kinds = ORDER.filter((k) => s.quotes.some((q) => q.kind === k))
-  return <div className="wrap page"><h1>Find your best deal</h1><p className="sub">A quote is the price an insurer offers you. It’s free, and you don’t have to accept it. Ask two or three insurers, type their prices here, and we’ll show which is best and how much you’d save.</p><section className="card"><h2>Add a quote</h2><QuoteForm /></section>
+  return <div className="wrap page"><h1>Find your best deal</h1><p className="sub">Type in the prices insurers give you. We’ll pick the best.</p><section className="card"><h2>Add a quote</h2><QuoteForm /></section>
     {!kinds.length && <p className="blank">You haven’t added any quotes. To check what’s a fair price first, <Link to="/estimate/car">open a calculator</Link>.</p>}
     {kinds.map((k) => {
       const r = rank(cat, k, answersFor(k)), l = deals(s.quotes, k, r) as (ReturnType<typeof deals>[number] & { current?: boolean })[], best = l[0], trip = k === 'travel', now = l.find((q) => q.current), save = now && now.id !== best.id ? now.yearly - best.yearly : 0, e = estimateFor(k), m = trip ? 1 : 12, many = l.length > 1

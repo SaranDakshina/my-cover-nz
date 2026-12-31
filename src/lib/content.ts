@@ -7,7 +7,7 @@ const smoker: Field = { id: 'smoker', label: 'Have you smoked or vaped in the pa
 const income: Field = { id: 'income', label: 'Your yearly pay before tax', type: 'money', shared: true, why: 'This sets how much cover makes sense.' }
 const claims: Field = { id: 'claims', label: 'Claims in the past five years', type: 'choice', options: [[0, 'None'], [1, 'One'], [2, 'Two or more']], why: 'Past claims usually push the price up. Hiding them can void your cover.' }
 const cond: Field = { id: 'conditions', label: 'Any health conditions now or in the past?', type: 'choice', options: yn, why: 'You must tell the insurer. Leaving something out is a common reason claims are refused.' }
-const excess = (o: number[]): Field => ({ id: 'excess', label: 'Excess (what you pay first if you claim)', type: 'choice', options: o.map((x) => [x, '$' + x.toLocaleString('en-NZ')]), why: 'If a repair costs $3,000 and your excess is $500, you pay $500 and insurance pays the rest. A higher excess makes your regular price lower.' })
+const excess = (o: number[]): Field => ({ id: 'excess', label: 'You pay first (excess)', type: 'choice', options: o.map((x) => [x, '$' + x.toLocaleString('en-NZ')]), why: 'If a repair costs $3,000 and your excess is $500, you pay $500 and insurance pays the rest. A higher excess makes your regular price lower.' })
 const is = (k: string, v: any) => (a: Answers) => a[k] === v
 
 export interface Topic {

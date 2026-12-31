@@ -8,10 +8,11 @@ import { useStore } from '../lib/store'
 import type { Field, Kind } from '../lib/types'
 import { Fields, Input } from '../ui/Form'
 import { Icon } from '../ui/Icon'
+import { Meter } from '../ui/Meter'
 import { InsurerTable } from '../ui/InsurerTable'
 import NotFound from './NotFound'
 export default function Page() { const { kind } = useParams(); return ORDER.includes(kind as Kind) ? <Calc key={kind} kind={kind as Kind} /> : <NotFound /> }
-const TABS = [['compare', 'Compare insurers'], ['cover', 'What’s covered'], ['ask', 'What to say when you call']] as const
+const TABS = [['compare', 'Insurers'], ['cover', 'What’s covered'], ['ask', 'Before you call']] as const
 
 function Calc({ kind }: { kind: Kind }) {
   const { s, cat, answersFor, answer, togglePlan } = useStore(), t = TOPICS[kind], p = PLAIN[kind], a = answersFor(kind), e = estimate(kind, a), list = rank(cat, kind, a)
@@ -23,21 +24,20 @@ function Calc({ kind }: { kind: Kind }) {
   const levers = e.levers.map((l) => { const x = estimate(kind, { ...a, ...l.patch }); return { ...l, save: (e.low + e.high - x.low - x.high) / 2 } }).filter((l) => l.save >= 1)
   return <>
     <div className="subnav"><div className="wrap">{ORDER.map((k) => <Link key={k} to={'/estimate/' + k} aria-current={k === kind ? 'page' : undefined}><Icon name={k} size={20} />{TOPICS[k].name}</Link>)}</div></div>
-    <div className="wrap head"><h1>{t.title} calculator</h1><div className="card explain"><div className="ex1"><h2>What is {t.title.toLowerCase()}?</h2><p>{p.what}</p><h3>For example</h3><p>{t.story}</p><h3>Who needs it?</h3><p>{p.who}</p></div><div className="ex2"><h2>This calculator tells you</h2><ul className="pros">{p.tells.map((x) => <li key={x}><Icon name="check" size={20} />{x}</li>)}</ul></div></div></div>
-    <div className="wrap stephead"><h2><i>1</i>Answer the questions</h2><p className="sub">We’ve filled in example answers. Change them to match you, and the price updates straight away.</p></div>
+    <div className="wrap head"><div className="titl"><span className={'chip c-' + kind}><Icon name={kind} size={32} /></span><h1>{t.title}</h1></div><p className="sub">{t.one}</p><details className="about"><summary><Icon name="info" size={20} />Explain this to me</summary><div className="card"><h3>For example</h3><p>{t.story}</p><h3>Who needs it?</h3><p>{p.who}</p></div></details></div>
     <div className="wrap calc"><div>
       <Fields groups={t.fields} a={a} set={(x) => answer(kind, x)} />
       {kind === 'contents' && <section className="card"><h2>What your things would cost to replace</h2><div className="grid">{ROOMS.map((r) => <Input key={r.id} f={{ id: r.id, label: r.label, type: 'range', min: 0, max: r.max, step: 1000, hint: r.eg } as Field} value={a['r_' + r.id] ?? r.def} onChange={(v) => answer(kind, { ['r_' + r.id]: v })} />)}</div></section>}</div>
-      <aside ref={result} className="card panel" aria-live="polite"><h2>Your estimated price</h2>
-        {e.unavailable ? <p>{e.unavailable}</p> : <><p className="price">{money(e.low)} – {money(e.high)}<span>{unit}</span></p>{e.unit === 'month' && <p className="mut">{money(e.low * 12)} – {money(e.high * 12)} a year</p>}<p className="mean"><b>What this means:</b> this is roughly what to expect with answers like yours. If an insurer asks for more than {money(e.high)}, look around for a better price.</p></>}
+      <aside ref={result} className="card panel" aria-live="polite"><h2>Your price</h2>
+        {e.unavailable ? <p>{e.unavailable}</p> : <><p className="price">{money(e.low)} – {money(e.high)}<span>{unit}</span></p><Meter low={e.low} high={e.high} dots={mine.map((q) => ({ label: q.insurer, price: (q.price * q.freq) / (e.unit === 'trip' ? 1 : 12) })).slice(-3)} /></>}
         {e.cover && !e.unavailable && <div className="line"><p className="mut">{e.cover.label}</p><p className="big">{e.cover.value}</p><details><summary>How we worked it out</summary><p>{e.cover.how}</p></details></div>}
         {levers.length > 0 && <div className="line"><h3>Ways to pay less</h3>{levers.map((l) => <button className="lever" key={l.label} onClick={() => answer(kind, l.patch)}><span>{l.label}</span><b>Save {money(l.save)}{e.unit === 'trip' ? '' : ' a month'}</b></button>)}</div>}
-        {e.notes.length > 0 && <div className="line"><h3>Keep in mind</h3><ul className="dots">{e.notes.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+        {e.notes.length > 0 && <details className="line"><summary>Good to know ({e.notes.length})</summary><ul className="dots">{e.notes.map((x) => <li key={x}>{x}</li>)}</ul></details>}
         <button className={'btn' + (inPlan ? ' alt' : '')} onClick={() => togglePlan(kind)}>{inPlan ? 'Remove from my plan' : 'Add to my plan'}</button>
-        <details><summary>Where this price comes from</summary><p>{e.basis}</p></details><p className="hint">This is an estimate, not a quote.</p></aside></div>
-    <section className="wrap sec"><div className="stephead"><h2><i>2</i>Choose an insurer</h2><p className="sub">Higher scores mean happier customers and better value. Ask two or three of them for a price, then add it here.</p></div><div className="tabs" role="group" aria-label="More about this insurance">{TABS.map(([k, l]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
-      {tab === 'compare' && <><div className="bar"><p className="sub">{kind === 'income' || kind === 'trauma' ? 'Ratings come from these insurers’ life cover, as separate ratings aren’t published.' : priced ? 'Prices are our estimates from published samples for someone like you.' : 'Insurers don’t publish prices for this. Ask them for a price (a “quote”, it’s free), then add it below.'}</p>{priced && <label className="sort">Sort by <select value={sort} onChange={(ev) => setSort(ev.target.value)}><option value="score">Rating</option><option value="price">Price</option></select></label>}</div>
-        <InsurerTable kind={kind} rows={rows} best={list[0].id} by={by} mine={mine} unit={unit} />{!mine.length && <div className="stephead third"><h2><i>3</i>Find your best deal</h2><p className="sub">Once you’ve added two or more prices, we’ll show the best one and what you’d save.</p><Link className="btn alt" to="/quotes">Compare my prices</Link></div>}{mine.length > 0 && <p className="ok">You’ve added {mine.length} {mine.length === 1 ? 'quote' : 'quotes'}. <Link to="/quotes">See your best deal</Link></p>}</>}
+        <details><summary>Where this price comes from</summary><p>{e.basis}</p></details><p className="hint">Estimate only, not a quote.</p></aside></div>
+    <section className="wrap sec"><h2 className="mb">Compare insurers</h2><div className="tabs" role="group" aria-label="More about this insurance">{TABS.map(([k, l]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
+      {tab === 'compare' && <><div className="bar"><p className="sub">{kind === 'income' || kind === 'trauma' ? 'Scores are for life cover.' : priced ? 'Estimated prices.' : 'Get a quote, then add it here.'}</p>{priced && <label className="sort">Sort by <select value={sort} onChange={(ev) => setSort(ev.target.value)}><option value="score">Rating</option><option value="price">Price</option></select></label>}</div>
+        <InsurerTable kind={kind} rows={rows} best={list[0].id} by={by} mine={mine} unit={unit} />{mine.length > 0 && <p className="ok">You’ve added {mine.length} {mine.length === 1 ? 'quote' : 'quotes'}. <Link to="/quotes">See your best deal</Link></p>}</>}
       {tab === 'cover' && <div className="cols"><div className="card"><h2>Usually covered</h2><ul className="pros">{t.covers.map((x) => <li key={x}><Icon name="check" size={20} />{x}</li>)}</ul></div><div className="card"><h2>Usually not covered</h2><ul className="pros no">{t.not.map((x) => <li key={x}><Icon name="close" size={20} />{x}</li>)}</ul></div><div className="card full"><h2>Example</h2><p>{t.story}</p></div></div>}
       {tab === 'ask' && <Questions kind={kind} />}</section>
     <button className="peek" onClick={() => result.current?.scrollIntoView({ block: 'start' })}><span>Estimate</span><b>{e.unavailable ? 'See note' : `${money(e.low)} – ${money(e.high)}`}</b></button>

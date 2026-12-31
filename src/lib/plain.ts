@@ -1,9 +1,9 @@
 import type { Kind } from './types'
 /** Plain-language explanations for people new to insurance. */
-export const GROUPS: [string, string, Kind[]][] = [
-  ['Protect what you own', 'If these are damaged, stolen or hurt, insurance helps pay.', ['car', 'house', 'contents', 'pet']],
-  ['Protect yourself and your family', 'If you get sick, can’t work or die, insurance pays the bills.', ['health', 'life', 'income', 'trauma']],
-  ['Protect a trip', 'If something goes wrong overseas, insurance helps.', ['travel']],
+export const TILES: [Kind, string, string][] = [
+  ['car', 'Car', 'Crashes and theft'], ['house', 'House', 'Fire, flood, quake'], ['contents', 'Belongings', 'Theft and damage'],
+  ['health', 'Health', 'Private hospital'], ['life', 'Life', 'Money for family'], ['income', 'Income', 'Pay if you’re sick'],
+  ['trauma', 'Illness', 'Cancer, stroke, heart'], ['pet', 'Pet', 'Vet bills'], ['travel', 'Travel', 'Trips overseas'],
 ]
 export const PLAIN: Record<Kind, { my: string; what: string; tells: string[]; who: string }> = {
   car: { my: 'My car', what: 'Pays to fix your car, or someone else’s, after a crash. It can also cover theft and fire.', tells: ['What you’d pay each month', 'How much you’d save with a different type of cover', 'Which car insurers people rate highly'], who: 'Anyone who drives. If you hit an expensive car without insurance, you may have to pay for it yourself.' },
