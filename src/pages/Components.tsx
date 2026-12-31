@@ -1,14 +1,17 @@
 import { useState, type ReactNode } from 'react'
 import { ORDER, TOPICS } from '../lib/content'
 import { Accordion, Badge, Button, Checkbox, ChoiceCards, Combo, Field, Notice, NumberInput, Segmented, Select, Slider, Tabs } from '../ui/kit'
+import { Kaka, KakaScene, Logo, Mark } from '../ui/Brand'
 import { Icon } from '../ui/Icon'
 import { Meter } from '../ui/Meter'
 import { Motion, type MotionName } from '../ui/Motion'
 const Box = ({ t, children }: { t: string; children: ReactNode }) => <section className="card"><h2>{t}</h2><div className="show">{children}</div></section>
-const COLORS = [['Navy', '--navy'], ['Blue', '--blue'], ['Blue tint', '--tint'], ['Green', '--green'], ['Amber', '--amber'], ['Red', '--red'], ['Line', '--line'], ['Page', '--bg']]
+const COLORS = [['Navy', '--navy'], ['Blue', '--blue'], ['Blue tint', '--tint'], ['Green', '--green'], ['Amber', '--amber'], ['Red', '--red'], ['Kākā crimson', '--kaka'], ['Kākā brown', '--brown'], ['Line', '--line'], ['Page', '--bg']]
 export default function Components() {
   const [v, set] = useState<any>({ sel: 'car', combo: '', n: 35, m: 18000, seg: 'no', card: 'full', sld: 12, chk: true, tab: 'a' }), up = (k: string) => (x: any) => set((o: any) => ({ ...o, [k]: x }))
   return <div className="wrap page kitpage"><h1>Components</h1><p className="sub">Every building block on the site, in one place.</p><div className="kit">
+    <Box t="Logo"><Logo height={52} /><div className="onnavy"><Logo height={44} light /></div><div className="ics"><Mark size={64} /><Mark size={40} /><Mark size={24} /></div></Box>
+    <Box t="Mascot"><div className="ics"><Kaka size={88} /><Kaka size={88} mood="happy" /><Kaka size={88} mood="wow" /></div><KakaScene /></Box>
     <Box t="Colours"><div className="sw">{COLORS.map(([n, c]) => <div key={c}><span style={{ background: `var(${c})` }} />{n}</div>)}</div></Box>
     <Box t="Text"><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><p>Body text for reading.</p><p className="hint">Small text for hints.</p></Box>
     <Box t="Buttons"><div className="btns"><Button>Primary</Button><Button variant="secondary">Secondary</Button><Button variant="quiet">Quiet</Button><Button variant="danger">Danger</Button><Button icon="plus">With icon</Button><Button size="s">Small</Button><Button disabled>Off</Button></div></Box>

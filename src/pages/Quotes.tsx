@@ -5,12 +5,13 @@ import { deals, rank, word } from '../lib/score'
 import { useStore } from '../lib/store'
 import { Badge, Notice } from '../ui/kit'
 import { Icon } from '../ui/Icon'
+import { Kaka } from '../ui/Brand'
 import { Motion } from '../ui/Motion'
 import { QuoteForm } from '../ui/QuoteForm'
 export default function Quotes() {
   const { s, cat, answersFor, estimateFor, removeQuote } = useStore(), kinds = ORDER.filter((k) => s.quotes.some((q) => q.kind === k))
   return <div className="wrap page"><h1>Find your best deal</h1><p className="sub">Type in the prices insurers give you. We’ll pick the best.</p><section className="card"><h2>Add a quote</h2><QuoteForm /></section>
-    {!kinds.length && <div className="nil"><Motion name="empty" size={96} wide loop /><p>No quotes yet. <Link to="/">Check a fair price first</Link>.</p></div>}
+    {!kinds.length && <div className="nil"><Kaka size={88} /><p>No quotes yet. <Link to="/">Check a fair price first</Link>.</p></div>}
     {kinds.map((k) => {
       const r = rank(cat, k, answersFor(k)), l = deals(s.quotes, k, r) as (ReturnType<typeof deals>[number] & { current?: boolean })[], best = l[0], trip = k === 'travel', now = l.find((q) => q.current), save = now && now.id !== best.id ? now.yearly - best.yearly : 0, e = estimateFor(k), m = trip ? 1 : 12, many = l.length > 1
       return <section key={k} className="sec"><h2 className="ih"><Icon name={k} />{TOPICS[k].name}</h2>

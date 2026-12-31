@@ -74,10 +74,10 @@ export function Combo({ id, value, options, onChange, placeholder, invalid }: { 
 }
 
 /* Number: optional $ or unit, optional minus and plus */
-export function NumberInput({ id, value, onChange, money, unit, min = 0, max = 999999999, step, decimals, invalid, describedBy, label }: { id: string; value: number | string; onChange: (v: any) => void; money?: boolean; unit?: string; min?: number; max?: number; step?: number; decimals?: boolean; invalid?: boolean; describedBy?: string; label?: string }) {
+export function NumberInput({ id, value, onChange, money, unit, min = 0, max = 999999999, step, decimals, invalid, describedBy, label, placeholder }: { placeholder?: string; id: string; value: number | string; onChange: (v: any) => void; money?: boolean; unit?: string; min?: number; max?: number; step?: number; decimals?: boolean; invalid?: boolean; describedBy?: string; label?: string }) {
   const n = Number(value) || 0, bump = (d: number) => onChange(Math.min(max, Math.max(min, n + d))), empty = value === '' || value == null
   return <div className={cx('ctl', !!step && 'stp', invalid && 'bad')}>{step && <button type="button" aria-label={`Less${label ? ': ' + label : ''}`} disabled={!empty && n <= min} onClick={() => bump(-step)}><Icon name="minus" size={20} /></button>}{money && <span className="fix">$</span>}
-    <input id={id} inputMode={decimals ? 'decimal' : 'numeric'} autoComplete="off" aria-invalid={invalid} aria-describedby={describedBy} value={empty ? '' : decimals ? value : money ? n.toLocaleString('en-NZ') : value} onChange={(e) => { if (decimals) return onChange(e.target.value.replace(/[^0-9.]/g, '').slice(0, 10)); const d = e.target.value.replace(/[^0-9]/g, '').slice(0, 9); onChange(d === '' ? '' : +d) }} />
+    <input id={id} inputMode={decimals ? 'decimal' : 'numeric'} autoComplete="off" placeholder={placeholder} aria-invalid={invalid} aria-describedby={describedBy} value={empty ? '' : decimals ? value : money ? n.toLocaleString('en-NZ') : value} onChange={(e) => { if (decimals) return onChange(e.target.value.replace(/[^0-9.]/g, '').slice(0, 10)); const d = e.target.value.replace(/[^0-9]/g, '').slice(0, 9); onChange(d === '' ? '' : +d) }} />
     {unit && <span className="fix">{unit}</span>}{step && <button type="button" aria-label={`More${label ? ': ' + label : ''}`} disabled={n >= max} onClick={() => bump(step)}><Icon name="plus" size={20} /></button>}</div>
 }
 

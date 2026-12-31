@@ -29,3 +29,7 @@ Estimates are general information, not quotes or financial advice. Get legal adv
 ## Third-party
 
 lottie-web (MIT), Material Symbols (Apache 2.0), Public Sans (OFL).
+
+## Brand
+
+`tools/brand.py` draws the kākā mascot, logo and animated banner from one set of shapes. Ready-to-use files are in `public/brand`. The artwork is original to this project. The idea: the kākā spreads its wing to cover the people and things you care about.

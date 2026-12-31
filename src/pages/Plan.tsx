@@ -4,7 +4,7 @@ import { ORDER, TOPICS } from '../lib/content'
 import { money } from '../lib/estimate'
 import { useStore } from '../lib/store'
 import type { Answers, Kind } from '../lib/types'
-import { Motion } from '../ui/Motion'
+import { Kaka } from '../ui/Brand'
 import { Button, Checkbox } from '../ui/kit'
 import { Icon } from '../ui/Icon'
 import { SaveBox } from '../ui/SaveBox'
@@ -30,7 +30,7 @@ export default function Plan() {
   return <div className="wrap page"><h1>My plan</h1><p className="sub">See what you need and what it costs.</p>
     <section className="card"><h2>What do I need?</h2><p className="sub">Tick what’s true for you.</p><div className="checks">{Q.map(([k, l]) => <Checkbox key={k} checked={!!p[k]} onChange={(v) => set({ ...p, [k]: v })}>{l}</Checkbox>)}</div>
       {picked && <div aria-live="polite"><ol className="order">{found.map(([k, w]) => <li key={k}><b>{TOPICS[k].name}</b><span>{w}</span></li>)}</ol><Button onClick={() => setPlan([...s.plan, ...found.filter(([, w]) => !w.startsWith('Optional')).map(([k]) => k)])}>Add the main ones to my plan</Button></div>}</section>
-    <section className="sec"><h2>My budget</h2>{!items.length ? <div className="nil"><Motion name="empty" size={96} wide loop /><p>Nothing here yet. Tick a box above.</p></div> : <>
+    <section className="sec"><h2>My budget</h2>{!items.length ? <div className="nil"><Kaka size={88} /><p>Nothing here yet. Tick a box above.</p></div> : <>
       <div className="card sum"><p className="price">{money(lo)} – {money(hi)}<span>a month</span></p>{share > 0 && <p>That’s about {share < 1 ? 'less than 1' : Math.round(share)}% of {s.profile.income ? 'your pay' : 'a $75,000 salary'} before tax.</p>}</div>
       <ul className="card plan">{items.map(({ k, e, q }) => <li key={k}><Icon name={k} /><div><b>{TOPICS[k].name}</b><small>{q ? `You pay ${q.insurer} now` : s.answers[k] ? 'Uses your answers' : 'Uses example answers'}</small></div><span>{q ? money((q.price * q.freq) / (k === 'travel' ? 1 : 12)) : e.unavailable ? 'Ask an adviser' : `${money(e.low)} – ${money(e.high)}`}{k === 'travel' && <small>for the trip, not in the total</small>}</span><div className="acts"><Link to={'/estimate/' + k}>{s.answers[k] ? 'Edit' : 'Add my answers'}</Link><button onClick={() => togglePlan(k)} aria-label={`Remove ${TOPICS[k].name}`}>Remove</button></div></li>)}</ul></>}
       {items.length < ORDER.length && items.length > 0 && <div className="add"><span>Add</span>{ORDER.filter((k) => !s.plan.includes(k)).map((k) => <Button key={k} size="s" variant="secondary" icon="plus" onClick={() => togglePlan(k)}>{TOPICS[k].name}</Button>)}</div>}</section>
