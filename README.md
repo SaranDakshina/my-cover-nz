@@ -6,6 +6,7 @@ Free New Zealand insurance calculators, built with React, TypeScript, Vite and S
 - `src/lib/content.ts`: questions, plain-language copy and sources
 - `src/lib/score.ts`: insurer scores and best-deal ranking
 - `src/lib/insurers.json`: insurer ratings, checked 31 December 2026. The live site reads the `insurers` row in the Supabase `catalogue` table first.
+- `src/ui/kit.tsx`: component library, shown at `#/components`
 - `tools/animations.py`: draws the Lottie animations in `src/lib/anims.json`
 - `supabase/migrations`: database setup
 

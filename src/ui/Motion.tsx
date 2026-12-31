@@ -12,8 +12,8 @@ export function Motion({ name, size = 72, wide, loop, delay = 0, children }: { n
       const data = (a.default as Record<string, any>)[name], an = l.default.loadAnimation({ container: el, renderer: 'svg', loop: !!loop && !calm, autoplay: false, animationData: structuredClone(data) })
       setReady(true)
       let t = 0
-      if (calm) an.goToAndStop(data.op - 1, true)
-      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !calm) { t = window.setTimeout(() => an.play(), delay); if (!loop) io.disconnect() } else if (loop) an.pause() }, { threshold: 0.4 })
+      an.goToAndStop(loop ? 0 : data.op - 1, true) // rest on the finished picture until it's seen
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !calm) { t = window.setTimeout(() => (loop ? an.play() : an.goToAndPlay(0, true)), delay); if (!loop) io.disconnect() } else if (loop) an.pause() }, { threshold: 0.4 })
       io.observe(el)
       const host = el.closest('a'), again = () => { if (!calm && an.isPaused) an.goToAndPlay(0, true) }
       host?.addEventListener('pointerenter', again)
